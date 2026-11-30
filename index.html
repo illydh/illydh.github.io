@@ -33,6 +33,9 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Drifting particles behind everything below the cover (particles.js) -->
+    <canvas class="backdrop" aria-hidden="true"></canvas>
+
     <header class="site-header">
       <nav class="nav wrap" aria-label="Main">
         <ul class="nav-links" id="nav-links">
@@ -43,6 +46,15 @@
           <li><a href="#gallery">Gallery</a></li>
         </ul>
         <div class="nav-actions">
+          <!-- Shown by particles.js when the background can move -->
+          <button class="icon-btn backdrop-pause" type="button" aria-pressed="false" aria-label="Pause the background animation" hidden>
+            <svg class="icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M4.5 2.5v9M9.5 2.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M4 2.5l7 4.5-7 4.5z" fill="currentColor" />
+            </svg>
+          </button>
           <!-- Shown once the cover's song has been started -->
           <div class="now-playing" hidden>
             <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -425,67 +437,132 @@
           <div class="sidehead">
             <h2 id="gallery-title">Gallery</h2>
             <p class="intro">A peek into my interests.</p>
-            <p class="meta"><span>photos</span> <span class="shot-count">9</span> posts</p>
+            <p class="meta"><span>photos</span> <span class="shot-count">8</span> posts</p>
           </div>
           <!--
-            One <li class="shot"> per photo, newest first. To add a real photo, swap the
-            placeholder <span class="ph"> for an <img> (see README), and fill in the
-            place, date and caption.
+            One <li class="shot"> per photo, newest first; see README.
           -->
           <ul class="shots">
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="San Diego" data-date="July 2026">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 1">01</span>
+                  <img
+                    src="assets/gallery/friends-night-360.webp"
+                    alt="A group of friends sitting close together on a blanket at dusk, with palm trees and parked cars behind them"
+                    width="360"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 1: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Experiencing Big Bay Boom in San Diego</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="San Gorgonio" data-date="June 2026">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 2">02</span>
+                  <img
+                    src="assets/gallery/san-gorgonio-640.webp"
+                    srcset="assets/gallery/san-gorgonio-640.webp 640w, assets/gallery/san-gorgonio-1086.webp 1086w"
+                    sizes="(max-width: 900px) 62vw, 470px"
+                    alt="A hiker on a rocky summit holding a painted wooden sign reading San Gorgonio, elevation 11503, with mountain ranges behind"
+                    width="1086"
+                    height="724"
+                    style="--focus: 12% 50%"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 2: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Summitted San Gorgonio</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-date="March 2026">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 3">03</span>
+                  <img
+                    src="assets/gallery/snowy-lake-640.webp"
+                    srcset="assets/gallery/snowy-lake-640.webp 640w, assets/gallery/snowy-lake-768.webp 768w"
+                    sizes="(max-width: 900px) 33vw, 250px"
+                    alt="A person in a dark jacket and patterned bandana looking out over Crater Lake from its snowy rim"
+                    width="768"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 3: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Crater Lake, Oregon</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="Los Angeles" data-date="March 2026">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 4">04</span>
+                  <img
+                    src="assets/gallery/marathon-start-640.webp"
+                    srcset="assets/gallery/marathon-start-640.webp 640w, assets/gallery/marathon-start-768.webp 768w"
+                    sizes="(max-width: 900px) 33vw, 250px"
+                    alt="A large crowd of runners waiting behind the Los Angeles Marathon start arch at sunrise"
+                    width="768"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 4: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Starting line of the LA Marathon</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="Long Beach" data-date="January 2026">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 5">05</span>
+                  <img
+                    src="assets/gallery/beach-run-640.webp"
+                    srcset="assets/gallery/beach-run-640.webp 640w, assets/gallery/beach-run-1086.webp 1086w"
+                    sizes="(max-width: 900px) 62vw, 470px"
+                    alt="A smiling runner in a black shirt and bright green shoes on a beachside path lined with palm trees"
+                    width="1086"
+                    height="724"
+                    style="--focus: 50% 50%"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 5: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Tune up Half Marathon @ the Polar Bear run in Long Beach</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="The Big E" data-date="September 2025">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 6">06</span>
+                  <img
+                    src="assets/gallery/connecticut-640.webp"
+                    srcset="assets/gallery/connecticut-640.webp 640w, assets/gallery/connecticut-1024.webp 1024w"
+                    sizes="(max-width: 900px) 62vw, 470px"
+                    alt="A group posing in front of the Connecticut Building at the Big E, brick with white columns and lit in blue"
+                    width="1024"
+                    height="768"
+                    style="--focus: 46% 50%"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 6: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Family represent our home state outside of the Connecticut Building at the Big E</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="Hollywood" data-date="August 2025">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 7">07</span>
+                  <img
+                    src="assets/gallery/hollywood-hike-640.webp"
+                    srcset="assets/gallery/hollywood-hike-640.webp 640w, assets/gallery/hollywood-hike-768.webp 768w"
+                    sizes="(max-width: 900px) 33vw, 250px"
+                    alt="A large group posing on a dirt trail below the Hollywood sign"
+                    width="768"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 7: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>Hollywood Hike social with the USC Triathlon team</p>
               </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
+              <li class="shot" data-place="Long Xuyen, Vietnam" data-date="July 2025">
                 <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 8">08</span>
+                  <img
+                    src="assets/gallery/long-xuyen-640.webp"
+                    srcset="assets/gallery/long-xuyen-640.webp 640w, assets/gallery/long-xuyen-768.webp 768w"
+                    sizes="(max-width: 900px) 33vw, 250px"
+                    alt="A person in a clear rain poncho standing on a wet street in front of shopfronts with Vietnamese signs"
+                    width="768"
+                    height="1024"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <p class="shot-caption" hidden>Caption for photo 8: where it was and what was going on.</p>
-              </li>
-              <li class="shot" data-place="Place" data-date="Month Year">
-                <button class="tile" type="button" aria-haspopup="dialog">
-                  <span class="ph" role="img" aria-label="Placeholder photo 9">09</span>
-                </button>
-                <p class="shot-caption" hidden>Caption for photo 9: where it was and what was going on.</p>
+                <p class="shot-caption" hidden>A rainy day in Long Xuyen, Vietnam</p>
               </li>
           </ul>
         </div>

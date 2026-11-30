@@ -1,3 +1,5 @@
+import { mountParticles } from "./particles.js";
+
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Header and menu -------------------------------------------------------- */
@@ -309,14 +311,14 @@ if (shots.length && postDialog) {
   const count = document.querySelector(".shot-count");
   if (count) count.textContent = shots.length;
 
-  // Hover preview on each tile: place and date, then the caption's first words.
+  // Hover preview on each tile: the date, then the caption's first words.
   shots.forEach((shot) => {
     const caption = shot.querySelector(".shot-caption")?.textContent.trim().replace(/\s+/g, " ") ?? "";
     const words = caption.split(" ");
     const peek = document.createElement("span");
     peek.className = "peek";
     peek.setAttribute("aria-hidden", "true");
-    peek.append([shot.dataset.place, shot.dataset.date].filter(Boolean).join(", "));
+    peek.append(shot.dataset.date ?? "");
     if (caption) {
       const small = document.createElement("small");
       small.textContent = words.length > 7 ? `${words.slice(0, 7).join(" ")}…` : caption;
@@ -328,15 +330,9 @@ if (shots.length && postDialog) {
   function show(i) {
     current = (i + shots.length) % shots.length;
     const shot = shots[current];
-    const img = shot.querySelector(".tile img");
-    let media;
-    if (img) {
-      media = img.cloneNode();
-      media.loading = "eager";
-      media.sizes = "(max-width: 900px) 100vw, 640px";
-    } else {
-      media = shot.querySelector(".ph").cloneNode(true);
-    }
+    const media = shot.querySelector(".tile img").cloneNode();
+    media.loading = "eager";
+    if (media.sizes) media.sizes = "(max-width: 900px) 100vw, 640px";
     slot("media").replaceChildren(media);
     slot("place").textContent = shot.dataset.place ?? "";
     slot("date").textContent = shot.dataset.date ?? "";
@@ -554,3 +550,9 @@ if (song && songSlot && songHint && nowPlaying && nowToggle) {
 
   nowToggle.addEventListener("click", () => player?.togglePlay());
 }
+
+/* Background: drifting particles ------------------------------------------ */
+// Last, so nothing above depends on it.
+
+const backdrop = document.querySelector("canvas.backdrop");
+if (backdrop) mountParticles(backdrop, { cover, pauseButton: document.querySelector(".backdrop-pause") });
